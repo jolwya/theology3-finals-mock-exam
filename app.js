@@ -1,6 +1,16 @@
 (() => {
   const STORAGE_KEY = "theology3_mock_exam_v1";
-  const parts = window.THEOLOGY_PARTS || [];
+  const baseParts = window.THEOLOGY_PARTS || [];
+  const allQuestions = baseParts.flatMap((p) => p.questions);
+  const allInOnePart = {
+    id: "all",
+    shortTitle: "All-in-One: Full Exam",
+    title: "All-in-One: Complete Master Finals Mock Exam (Parts 1–4)",
+    description: `All ${allQuestions.length} questions from Parts 1–4 combined into a single continuous examination. Answers remain hidden until you submit.`,
+    questions: allQuestions,
+    isAllInOne: true
+  };
+  const parts = [...baseParts, allInOnePart];
 
   const state = loadState();
   let activePartId = state.activePartId || (parts[0] && parts[0].id);
@@ -97,9 +107,15 @@
   }
 
   function updateOverallBadge() {
+    if (state.submitted["all"]) {
+      const s = scorePart(allInOnePart);
+      const pct = s.total ? Math.round((s.earned / s.total) * 100) : 0;
+      overallBadgeEl.textContent = `${pct}%`;
+      return;
+    }
     let totalEarned = 0;
     let totalPossible = 0;
-    for (const p of parts) {
+    for (const p of baseParts) {
       const s = scorePart(p);
       totalPossible += s.total;
       if (state.submitted[p.id]) totalEarned += s.earned;
@@ -405,7 +421,7 @@
     let totalPossible = 0;
     let rowsHtml = "";
 
-    for (const p of parts) {
+    for (const p of baseParts) {
       const { earned, total } = scorePart(p);
       const isSub = Boolean(state.submitted[p.id]);
       totalPossible += total;
@@ -422,9 +438,24 @@
       `;
     }
 
+    if (state.submitted["all"]) {
+      const allS = scorePart(allInOnePart);
+      const allPct = allS.total ? Math.round((allS.earned / allS.total) * 100) : 0;
+      rowsHtml += `
+        <tr>
+          <td><strong>${allInOnePart.shortTitle}</strong></td>
+          <td>Graded (Full Exam)</td>
+          <td>${allS.earned} / ${allS.total}</td>
+          <td>${allPct}%</td>
+        </tr>
+      `;
+      totalEarned = allS.earned;
+      totalPossible = allS.total;
+    }
+
     const overallPct = totalPossible ? Math.round((totalEarned / totalPossible) * 100) : 0;
     let standing = "In Progress";
-    if (parts.every((p) => state.submitted[p.id])) {
+    if (state.submitted["all"] || baseParts.every((p) => state.submitted[p.id])) {
       if (overallPct >= 90) standing = "Summa Cum Laude Mastery";
       else if (overallPct >= 75) standing = "Passed — Proficient";
       else standing = "Needs Further Review";
