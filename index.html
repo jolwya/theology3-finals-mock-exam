@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Theology 3 — Master Finals Mock Exam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="course-tag">THEOLOGY 3 • FINALS MOCK EXAMINATION</span>
+        <h1>On the Contributions &amp; History of Catholic Social Teaching</h1>
+        <p class="subtitle">Exhaustive Assessment Covering All 14 Church Documents (1891–2015)</p>
+      </div>
+      <div class="header-actions">
+        <button id="btn-transcript" class="btn btn-outline" type="button">
+          Exam Transcript <span id="overall-badge" class="badge">0%</span>
+        </button>
+        <button id="btn-reset-all" class="btn btn-ghost" type="button" title="Clear all saved answers">
+          Reset Exam
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="part-nav" aria-label="Exam Parts">
+    <div class="part-nav-inner" id="part-tabs">
+      <!-- Populated by app.js -->
+    </div>
+  </nav>
+
+  <main class="main-container">
+    <section id="exam-banner" class="exam-banner">
+      <!-- Populated by app.js -->
+    </section>
+
+    <section id="exam-rules" class="rules-card">
+      <div class="rules-header">
+        <strong>Professor's Examination Rules</strong>
+        <button id="toggle-rules" class="btn-link" type="button">Hide</button>
+      </div>
+      <ul id="rules-list">
+        <li><strong>Strict Format:</strong> Only Multiple Choice, Matching Type, and Identification appear on this exam.</li>
+        <li><strong>Identification Rule:</strong> Every Identification item asks <em>strictly</em> for the exact <strong>Latin title</strong> of one of the 14 Church documents (e.g., <em>Rerum Novarum</em>, <em>Gaudium et Spes</em>). Minor capitalization or apostrophe variations are accepted.</li>
+        <li><strong>No Spoilers:</strong> Answers and rationales remain locked until you submit the current Part for grading.</li>
+        <li><strong>Matching Partial Credit:</strong> Each individual pairing in a Matching Type set counts as 1 point toward your total score.</li>
+      </ul>
+    </section>
+
+    <div id="questions-container" class="questions-container">
+      <!-- Populated by app.js -->
+    </div>
+
+    <div id="part-footer" class="part-footer">
+      <!-- Submit / Retake / Next Part controls -->
+    </div>
+  </main>
+
+  <!-- Transcript Modal -->
+  <div id="transcript-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="transcript-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="transcript-title">Official Mock Exam Transcript</h2>
+        <button id="close-modal" class="btn-close" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div id="transcript-body" class="modal-body">
+        <!-- Populated by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>Theology 3 Mock Exam • Strictly aligned with the course reviewer (1891–2015) • Ready for GitHub Pages</p>
+  </footer>
+
+  <script src="./data/part1.js"></script>
+  <script src="./data/part2.js"></script>
+  <script src="./data/part3.js"></script>
+  <script src="./data/part4.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
