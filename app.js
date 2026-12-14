@@ -226,7 +226,7 @@
 
       btn.innerHTML = `
         <span>${idx + 1}</span>
-        <span class="rail-num-label">${q.docTag}</span>
+        <span class="rail-num-label">${formatTypeLabel(q.type)}</span>
       `;
       btn.addEventListener("click", () => {
         const target = document.getElementById(`q-block-${q.id}`);
@@ -286,7 +286,6 @@
         <div class="q-left-meta">
           <span class="q-num-badge">${idx + 1}</span>
           <span class="q-points">${maxPts} ${maxPts === 1 ? "point" : "points"}</span>
-          <span class="q-meta-tag">${q.docTag}</span>
           <span class="q-meta-tag">${formatTypeLabel(q.type)}</span>
         </div>
       `;
